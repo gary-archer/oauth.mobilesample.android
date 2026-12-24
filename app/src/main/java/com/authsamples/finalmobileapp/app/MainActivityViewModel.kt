@@ -276,7 +276,7 @@ class MainActivityViewModel(private val app: Application) : AndroidViewModel(app
      * Update data and inform the binding system
      */
     fun updateSessionId() {
-        this.sessionId.value = this.oauthClient.getDelegationId()
+        this.sessionId.value = this.oauthClient.getSessionId()
     }
 
     /*

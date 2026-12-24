@@ -26,8 +26,8 @@ interface OAuthClient {
     // Complete a login
     suspend fun finishLogin(intent: Intent)
 
-    // Get the delegation ID claim
-    fun getDelegationId(): String
+    // Get the session ID
+    fun getSessionId(): String
 
     // Start a logout redirect
     fun startLogout(launchAction: (i: Intent) -> Unit)

@@ -173,22 +173,20 @@ class OAuthClientImpl(
     /*
      * Return the delegation ID claim from the ID token, if present
      */
-    override fun getDelegationId(): String {
+    override fun getSessionId(): String {
 
-        // See if we have an ID token
-        val idToken = this.tokenStorage.getTokens()?.idToken
-        if (idToken != null) {
+        val claims = this.getIdTokenClaims()
+        if (claims == null) {
+            return ""
+        }
 
-            // Get the payload and Base64URL decode it
-            val parts = idToken.split(".")
-            val base64 = Base64.UrlSafe.withPadding(Base64.PaddingOption.PRESENT_OPTIONAL)
-            val decodedBytes = base64.decode(parts[1].toByteArray(charset("UTF-8")))
-
-            // Deserialize to JSON and return the delegation ID claim
-            val jsonText = String(decodedBytes, charset("UTF-8"))
-            val claims = Gson().fromJson(jsonText, JsonObject::class.java)
-            if (claims != null && claims.has(this.configuration.delegationIdClaimName)) {
-                return claims.get(this.configuration.delegationIdClaimName).asString
+        val claimNames = arrayOf("delegation_id", "sid")
+        for (claimName in claimNames) {
+            if (claims.has(claimName)) {
+                val value = claims.get(claimName).asString
+                if (value.isNotEmpty()) {
+                    return value
+                }
             }
         }
 
@@ -270,6 +268,7 @@ class OAuthClientImpl(
         // Form the metadata URL
         val metadataAddress = "${this.configuration.authority}/.well-known/openid-configuration"
         val metadataUri = metadataAddress.toUri()
+        println("GJA: $metadataAddress")
 
         // Wrap the callback in a coroutine to support cleaner async await based calls
         return suspendCoroutine { continuation ->
@@ -519,6 +518,26 @@ class OAuthClientImpl(
         val manufacturer = Build.MANUFACTURER.lowercase()
         return model.contains("emulator") ||
             (model.startsWith("sdk_gphone") && manufacturer.contains("google"))
+    }
 
+    /*
+     * Read ID token claims
+     */
+    private fun getIdTokenClaims(): JsonObject? {
+
+        // See if we have an ID token
+        val idToken = this.tokenStorage.getTokens()?.idToken
+        if (idToken == null) {
+            return null
+        }
+
+        // Get the payload and Base64URL decode it
+        val parts = idToken.split(".")
+        val base64 = Base64.UrlSafe.withPadding(Base64.PaddingOption.PRESENT_OPTIONAL)
+        val decodedBytes = base64.decode(parts[1].toByteArray(charset("UTF-8")))
+
+        // Deserialize to JSON
+        val jsonText = String(decodedBytes, charset("UTF-8"))
+        return Gson().fromJson(jsonText, JsonObject::class.java)
     }
 }
