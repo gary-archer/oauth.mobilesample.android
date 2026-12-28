@@ -46,7 +46,7 @@ After login you can test all lifecycle operations, including token refresh, expi
 ## Infrastructure
 
 * [AppAuth-Android](https://github.com/openid/AppAuth-Android) implements the code flow with PKCE.
-* [AWS Serverless](https://github.com/gary-archer/oauth.apisample.serverless) or Kubernetes host remote API endpoints that the app calls.
-* AWS Cognito is the default authorization server for the mobile app and API.
+* The Android app can integrate with Kubernetes or Serverless APIs.
+* AWS Cognito is the default authorization server for the mobile app and APIs.
 * Android shared preferences stores tokens on the device and isolates this data from other apps.
 * AWS S3 and Cloudfront serve mobile deep linking asset files and external web pages that receive login responses.
