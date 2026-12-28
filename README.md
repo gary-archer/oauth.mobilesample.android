@@ -12,7 +12,7 @@ The app is a simple UI with some basic navigation between views, to render ficti
 Its data is returned from an OAuth-secured API that uses claims-based authorization.\
 The app uses user attributes from both the OpenID Connect userinfo endpoint and its API. 
 
-![App Views](./views.jpg)
+<img src="views.jpg" alt="Mobile Views" style="width: 50%; display: block; margin: 0 auto;" />
 
 ## Local Development Quick Start
 
@@ -20,7 +20,7 @@ Open the app in Android Studio and run the app on an emulator or device.\
 This triggers a code flow to authenticate the user with the AppAuth pattern.\
 Logins run in a `Chrome Custom Tab` browser and the app cannot access the user's credentials:
 
-![App Login](./login.jpg)
+<img src="login.jpg" alt="Login Screen" style="width: 50%; display: block; margin: 0 auto;" />
 
 You can sign in to the app using my AWS Cognito test account:
 
