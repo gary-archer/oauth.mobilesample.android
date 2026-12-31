@@ -323,7 +323,6 @@ class OAuthClientImpl(
                         // Translate AppAuth errors to the display format
                         ex != null -> {
                             val error = ErrorFactory().fromTokenError(ex, ErrorCodes.AUTHORIZATION_CODE_GRANT_FAILED)
-                            println(ex)
                             continuation.resumeWithException(error)
                         }
 
