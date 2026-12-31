@@ -114,7 +114,6 @@ class OAuthClientImpl(
             this.loginAuthService = authService
 
             // Create the AppAuth request object and use Authorization Code Flow (PKCE)
-            // If required, call builder.setAdditionalParameters to supply details such as acr_values
             val builder = AuthorizationRequest
                 .Builder(
                     this.metadata!!,
@@ -123,6 +122,11 @@ class OAuthClientImpl(
                     this.configuration.redirectUri.toUri(),
                 )
                 .setScope(this.configuration.scope)
+
+            // AWS Cognito requires the resource parameter to get the correct access token audience
+            if (this.configuration.resource.isNotEmpty()) {
+                builder.setAdditionalParameters(mapOf("resource" to this.configuration.resource))
+            }
             val request = builder.build()
 
             // Do the AppAuth redirect
@@ -165,7 +169,7 @@ class OAuthClientImpl(
             authorizationResponse != null -> {
 
                 // Swap the authorization code for tokens and update state
-                this.exchangeAuthorizationCode(authorizationResponse)
+                this.exchangeAuthorizationCode(authResponse = authorizationResponse)
             }
         }
     }
@@ -319,6 +323,7 @@ class OAuthClientImpl(
                         // Translate AppAuth errors to the display format
                         ex != null -> {
                             val error = ErrorFactory().fromTokenError(ex, ErrorCodes.AUTHORIZATION_CODE_GRANT_FAILED)
+                            println(ex)
                             continuation.resumeWithException(error)
                         }
 
@@ -336,8 +341,12 @@ class OAuthClientImpl(
                     }
                 }
 
-            // Create the authorization code grant request
-            val tokenRequest = authResponse.createTokenExchangeRequest()
+            // Create the authorization code grant request and supply the resource parameter to AWS Cognito
+            val tokenRequest = if (this.configuration.resource.isEmpty()) {
+                authResponse.createTokenExchangeRequest()
+            } else {
+                authResponse.createTokenExchangeRequest(mapOf("resource" to this.configuration.resource))
+            }
 
             // Trigger the request
             val authService = AuthorizationService(this.applicationContext)

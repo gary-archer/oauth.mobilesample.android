@@ -7,6 +7,7 @@
     "clientId":               "2vshs4gidsbpnjmsprhh607ege",
     "redirectUri":            "https://www.authsamples.com/apps/finalmobileapp/postlogin.html",
     "postLogoutRedirectUri":  "https://www.authsamples.com/apps/finalmobileapp/postlogout.html",
+    "resource":               "https://api.authsamples.com",
     "scope":                  "openid profile https://api.authsamples.com/investments",
     "userInfoEndpoint":       "https://login.authsamples.com/oauth2/userInfo",
     "customLogoutEndpoint":   "https://login.authsamples.com/logout",

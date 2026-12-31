@@ -17,6 +17,9 @@ class OAuthConfiguration {
     // The interstitial page that receives the logout response
     lateinit var postLogoutRedirectUri: String
 
+    // The optional resource parameter that some authorization servers may require
+    lateinit var resource: String
+
     // OAuth scopes being requested, for use when calling APIs after login
     lateinit var scope: String
 
