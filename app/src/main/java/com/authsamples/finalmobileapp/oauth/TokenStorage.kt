@@ -75,7 +75,7 @@ class TokenStorage(private val context: Context) {
     fun expireAccessToken() {
 
         if (this.tokenData != null) {
-            this.tokenData!!.accessToken = "${this.tokenData!!.accessToken}x"
+            this.tokenData!!.accessToken = "x${this.tokenData!!.accessToken}"
             this.saveTokenData()
         }
     }
@@ -86,8 +86,8 @@ class TokenStorage(private val context: Context) {
     fun expireRefreshToken() {
 
         if (this.tokenData != null) {
-            this.tokenData!!.accessToken = "${this.tokenData!!.accessToken}x"
-            this.tokenData!!.refreshToken = "${this.tokenData!!.refreshToken}x"
+            this.tokenData!!.accessToken = "x${this.tokenData!!.accessToken}"
+            this.tokenData!!.refreshToken = "x${this.tokenData!!.refreshToken}"
             this.saveTokenData()
         }
     }
